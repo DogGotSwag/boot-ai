@@ -20,12 +20,14 @@ def main():
         contents=messages
     )
     print(res.text)
-
-    print(f"Prompt tokens: {res.usage_metadata.prompt_token_count}")
-    print(f"Response tokens: {res.usage_metadata.candidates_token_count}")
+    if len(sys.argv) == 3 and sys.argv[2] == "--verbose":
+        print(f"User prompt: {sys.argv[1]}")
+        print(f"Prompt tokens: {res.usage_metadata.prompt_token_count}")
+        print(f"Response tokens: {res.usage_metadata.candidates_token_count}")
 
 if __name__ == "__main__":
     if len(sys.argv) == 1 or sys.argv[1] == "":
         print("no prompt provided")
         sys.exit(1)
     main()
+    
