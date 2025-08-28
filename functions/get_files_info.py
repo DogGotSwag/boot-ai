@@ -44,8 +44,9 @@ def write_file(working_directory, file_path, content):
         if joined == file_path:
             return f'Error: Cannot write to "{file_path}" as it is outside the permitted working directory'
 
-        if not os.path.exists(joined):
-            os.makedirs(joined, exist_ok=True)
+        if not os.path.exists(os.path.dirname(joined)):
+            os.makedirs(os.path.dirname(joined), exist_ok=True)
+
 
         with open(joined, "w") as f:
             f.write(content)
