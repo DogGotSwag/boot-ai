@@ -16,23 +16,3 @@ def get_files_info(working_directory, directory="."):
         return f"Error encountered: {e}"
     
 
-def get_file_content(working_directory, file_path):
-    try:
-        joined = os.path.join(working_directory, file_path)
-        if file_path.startswith('..'):
-            return f'Error: Cannot read "{file_path}" as it is outside the permitted working directory'
-        if joined == file_path:
-            return f'Error: Cannot read "{file_path}" as it is outside the permitted working directory'
-        if not os.path.isfile(joined):
-            return f'Error: File not found or is not a regular file: "{file_path}"'
-        MAX_CHARS = 10000
-        all = ""
-        with open(joined, "r") as f:
-            all += f.read(MAX_CHARS)
-        if len(all) >= 10000:
-            all += f'\n[...File "{file_path}" truncated at 10000 characters].'
-        return all
-
-    except Exception as e:
-        return f"Error encountered: {e}"
-    
