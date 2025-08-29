@@ -1,18 +1,16 @@
 import os
-import subprocess
 
 def get_files_info(working_directory, directory="."):
+    abs_working_dir = os.path.abspath(working_directory)
+    abs_file_path = os.path.abspath(os.path.join(working_directory, directory))
     try:
-        if directory.startswith('..'):
+        if not abs_file_path.startswith(abs_working_dir):
             return f'    Error: Cannot list "{directory}" as it is outside the permitted working directory'
-        if os.path.join(working_directory, directory) == directory:
-            return f'    Error: Cannot list "{directory}" as it is outside the permitted working directory'
-        abs = os.path.join(working_directory, directory)
-        data = list(map( lambda x: f" - {x}: file_size={os.path.getsize(os.path.join(abs, x))} bytes, is_dir={os.path.isdir(os.path.join(abs, x))}",
-        os.listdir(abs)))
+        data = list(map( lambda x: f" - {x}: file_size={os.path.getsize(os.path.join(abs_file_path, x))} bytes, is_dir={os.path.isdir(os.path.join(abs_file_path, x))}",
+        os.listdir(abs_file_path)))
         return "\n".join(data)
     
     except Exception as e:
-        return f"Error encountered: {e}"
+        return f"Error encountered getting directory info: {e}"
     
 
