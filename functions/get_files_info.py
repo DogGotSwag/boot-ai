@@ -36,23 +36,3 @@ def get_file_content(working_directory, file_path):
     except Exception as e:
         return f"Error encountered: {e}"
     
-
-def write_file(working_directory, file_path, content):
-    try:
-        joined = os.path.join(working_directory, file_path)
-        if file_path.startswith('..'):
-            return f'Error: Cannot write to "{file_path}" as it is outside the permitted working directory'
-        if joined == file_path:
-            return f'Error: Cannot write to "{file_path}" as it is outside the permitted working directory'
-
-        if not os.path.exists(os.path.dirname(joined)):
-            os.makedirs(os.path.dirname(joined), exist_ok=True)
-
-
-        with open(joined, "w") as f:
-            f.write(content)
-
-        return f'Successfully wrote to "{file_path}" ({len(content)} characters written)'
-    
-    except Exception as e:
-        return f"Error encountered: {e}"
