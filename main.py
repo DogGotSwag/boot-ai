@@ -5,6 +5,7 @@ from google.genai import types
 import sys
 
 from call_function import available_functions
+from call_function import call_function
 
 load_dotenv()
 
@@ -35,14 +36,20 @@ def main():
             tools=[available_functions]
         )
     )
+    verbose = len(sys.argv) == 3 and sys.argv[2] == "--verbose"
 
     if len(res.function_calls) != 0:
         for call in res.function_calls:
-            print(f"Calling function: {call.name}({call.args})")
+            call_result = call_function(call, verbose)
+            if hasattr(call_result.parts[0].function_response, 'response'):
+                if verbose:
+                    print(f"-> {call_result.parts[0].function_response.response}")
+            else:
+                raise Exception("Fatal Error no response")
     else:
         print(res.text)
         
-    if len(sys.argv) == 3 and sys.argv[2] == "--verbose":
+    if verbose:
         print(f"User prompt: {sys.argv[1]}")
         print(f"Prompt tokens: {res.usage_metadata.prompt_token_count}")
         print(f"Response tokens: {res.usage_metadata.candidates_token_count}")
