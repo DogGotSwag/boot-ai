@@ -46,7 +46,7 @@ schema_run_python = types.FunctionDeclaration(
                 description="The filepath to a python file, relative to the working directory. If not provided, function will return a string error.",
             ),
             "args": types.Schema(
-                type=types.Type.ARRAY,
+                type=types.Type.OBJECT,
                 description="The list of arguments for python file to use. If not provided, function will not provide arguments to function call .",
             ),
         },
