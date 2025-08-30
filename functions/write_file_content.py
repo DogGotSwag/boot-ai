@@ -27,7 +27,7 @@ schema_write_file = types.FunctionDeclaration(
     parameters=types.Schema(
         type=types.Type.OBJECT,
         properties={
-            "filepath": types.Schema(
+            "file_path": types.Schema(
                 type=types.Type.STRING,
                 description="The filepath to a file to be write from, relative to the working directory. If not provided, function will return a string error",
             ),

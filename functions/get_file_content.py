@@ -27,7 +27,7 @@ schema_get_files_content = types.FunctionDeclaration(
     parameters=types.Schema(
         type=types.Type.OBJECT,
         properties={
-            "filepath": types.Schema(
+            "file_path": types.Schema(
                 type=types.Type.STRING,
                 description="The filepath to list file contents from, relative to the working directory. If not provided, function will return a not found error string.",
             ),

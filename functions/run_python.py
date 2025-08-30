@@ -41,7 +41,7 @@ schema_run_python = types.FunctionDeclaration(
     parameters=types.Schema(
         type=types.Type.OBJECT,
         properties={
-            "filepath": types.Schema(
+            "file_path": types.Schema(
                 type=types.Type.STRING,
                 description="The filepath to a python file, relative to the working directory. If not provided, function will return a string error.",
             ),
