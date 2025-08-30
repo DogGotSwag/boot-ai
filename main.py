@@ -8,19 +8,12 @@ from functions.get_file_content import schema_get_files_content
 from functions.run_python import schema_run_python
 from functions.write_file_content import schema_write_file
 
+from call_function import available_functions
+
 load_dotenv()
 
 api_key = os.environ.get("GEMINI_API_KEY")
 client = genai.Client(api_key = api_key)
-
-available_functions = types.Tool(
-    function_declarations=[
-        schema_get_files_info,
-        schema_get_files_content,
-        schema_run_python,
-        schema_write_file,
-    ]
-)
 
 
 def main():
