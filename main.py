@@ -3,7 +3,10 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 import sys
-from functions.get_files_info import schema_get_files_info
+from functions.get_files_info import schema_get_files_info  
+from functions.get_file_content import schema_get_files_content
+from functions.run_python import schema_run_python
+from functions.write_file_content import schema_write_file
 
 load_dotenv()
 
@@ -13,6 +16,9 @@ client = genai.Client(api_key = api_key)
 available_functions = types.Tool(
     function_declarations=[
         schema_get_files_info,
+        schema_get_files_info,
+        schema_run_python,
+        schema_write_file,
     ]
 )
 
