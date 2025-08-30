@@ -1,6 +1,7 @@
 import os
+from google.genai import types
 
-def write_file(working_directory, file_path, content):
+def write_file(working_directory, file_path, content=""):
     abs_working_dir = os.path.abspath(working_directory)
     abs_file_path = os.path.abspath(os.path.join(working_directory, file_path))
     if not abs_file_path.startswith(abs_working_dir):
@@ -18,3 +19,22 @@ def write_file(working_directory, file_path, content):
         return f'Successfully wrote to "{file_path}" ({len(content)} characters written)'
     except Exception as e:
         return f"Error: writing to file: {e}"
+    
+
+schema_write_file = types.FunctionDeclaration(
+    name="write_file",
+    description="write to or override a file in the specified filepath, constrained to the working directory. Will also create the directory holding the file to be written on if does not exist",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "filepath": types.Schema(
+                type=types.Type.STRING,
+                description="The filepath to a file to be write from, relative to the working directory. If not provided, function will return a string error",
+            ),
+            "content": types.Schema(
+                type=types.Type.STRING,
+                description="The content will be the new text written onto the file specified in the filepath. If not provided, function will delete everything in the file specified in the filepath",
+            ),
+        },
+    ),
+)
