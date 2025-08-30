@@ -22,7 +22,7 @@ def get_file_content(working_directory, file_path):
     
 
 schema_get_files_content = types.FunctionDeclaration(
-    name="get_files_content",
+    name="get_file_content",
     description="Lists file contents in the specified filepath, constrained to the working directory.",
     parameters=types.Schema(
         type=types.Type.OBJECT,
