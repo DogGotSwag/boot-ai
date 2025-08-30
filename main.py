@@ -3,10 +3,6 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 import sys
-from functions.get_files_info import schema_get_files_info  
-from functions.get_file_content import schema_get_files_content
-from functions.run_python import schema_run_python
-from functions.write_file_content import schema_write_file
 
 from call_function import available_functions
 
